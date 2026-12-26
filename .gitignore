@@ -20,4 +20,4 @@ llm-proxy-windows-amd64.exe
 .DS_Store
 Thumbs.db
 # config file
-**/cfg.yml
+cfg.yml
