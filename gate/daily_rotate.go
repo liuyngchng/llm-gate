@@ -18,12 +18,12 @@ const dailyRotateTimeFormat = "2006-01-02"
 //
 // Layout on disk:
 //
-//	logs/api-gate.log                <- today's live log (tail -f this)
-//	logs/api-gate.log.2026-11-14.gz  <- compressed history
-//	logs/api-gate.log.2026-11-13.gz
+//	logs/llm-gate.log                <- today's live log (tail -f this)
+//	logs/llm-gate.log.2026-11-14.gz  <- compressed history
+//	logs/llm-gate.log.2026-11-13.gz
 type dailyRotateWriter struct {
 	mu   sync.Mutex
-	path string   // active log file path, e.g. logs/api-gate.log
+	path string   // active log file path, e.g. logs/llm-gate.log
 	file *os.File // currently open active file
 	day  string   // date (YYYY-MM-DD) the active file belongs to
 }

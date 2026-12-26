@@ -1,4 +1,4 @@
-module api_proxy
+module llm-proxy
 
 go 1.24
 

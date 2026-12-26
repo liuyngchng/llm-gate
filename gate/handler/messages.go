@@ -10,8 +10,8 @@ import (
 	"net/http"
 	"time"
 
-	"api-gate/config"
-	"api-gate/converter"
+	"llm-gate/config"
+	"llm-gate/converter"
 )
 
 // MessagesHandler holds dependencies for the /v1/messages endpoint.

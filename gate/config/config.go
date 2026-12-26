@@ -1,4 +1,4 @@
-// Package config loads and provides YAML configuration for api-gate.
+// Package config loads and provides YAML configuration for llm-gate.
 package config
 
 import (
@@ -21,7 +21,7 @@ const DefaultPort = 16001
 
 // DefaultLogFile is the fallback log file path when none is configured.
 // Uses forward slashes which work on both Windows and Linux.
-const DefaultLogFile = "logs/api-gate.log"
+const DefaultLogFile = "logs/llm-gate.log"
 
 // DefaultTemperature is the sampling temperature used when neither the request
 // nor the config file specifies one.
@@ -60,7 +60,7 @@ type GenerationConfig struct {
 	RepetitionPenalty *float64 `yaml:"repetition_penalty"`
 }
 
-// TemperatureOrDefault returns the configured temperature, or the api-gate default.
+// TemperatureOrDefault returns the configured temperature, or the llm-gate default.
 func (g GenerationConfig) TemperatureOrDefault() float64 {
 	if g.Temperature != nil {
 		return *g.Temperature
@@ -68,7 +68,7 @@ func (g GenerationConfig) TemperatureOrDefault() float64 {
 	return DefaultTemperature
 }
 
-// MaxTokensOrDefault returns the configured max_tokens, or the api-gate default.
+// MaxTokensOrDefault returns the configured max_tokens, or the llm-gate default.
 func (g GenerationConfig) MaxTokensOrDefault() int {
 	if g.MaxTokens != nil {
 		return *g.MaxTokens
@@ -78,10 +78,10 @@ func (g GenerationConfig) MaxTokensOrDefault() int {
 
 // Load reads and parses the YAML configuration file.
 // It looks for cfg.yml in the current directory or at the path
-// specified by the API_GATE_CONFIG environment variable.
+// specified by the LLM_GATE_CONFIG environment variable.
 func Load() (*Config, error) {
 	path := "cfg.yml"
-	if envPath := os.Getenv("API_GATE_CONFIG"); envPath != "" {
+	if envPath := os.Getenv("LLM_GATE_CONFIG"); envPath != "" {
 		path = envPath
 	}
 
@@ -94,7 +94,7 @@ func Load() (*Config, error) {
 					"    1. Copy the template:  cp cfg.yml.template cfg.yml\n"+
 					"    2. Edit cfg.yml with your upstream API credentials\n\n"+
 					"  Or set a custom config path:\n"+
-					"    API_GATE_CONFIG=/path/to/cfg.yml ./api-gate\n", path)
+					"    LLM_GATE_CONFIG=/path/to/cfg.yml ./llm-gate\n", path)
 		}
 		return nil, fmt.Errorf("read config file %s: %w", path, err)
 	}

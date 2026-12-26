@@ -1,8 +1,8 @@
-# api_proxy
+# llm-proxy
 
 A transparent OpenAI API proxy written in Go. It listens on a configurable port and forwards all incoming HTTP requests to an upstream OpenAI-compatible LLM API, injecting the configured API key. No authentication is required on the incoming side.
 
-Can share a single `cfg.yml` with `api_adapter_g` — both access the same upstream, each reads its own port and log file from different field names.
+Can share a single `cfg.yml` with `llm-gate` — both access the same upstream, each reads its own port and log file from different field names.
 
 ## Key Behaviors
 
@@ -17,10 +17,10 @@ Can share a single `cfg.yml` with `api_adapter_g` — both access the same upstr
 
 ```bash
 # Linux (amd64)
-CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o api-proxy-linux-amd64 .
+CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o llm-proxy-linux-amd64 .
 
 # Windows (amd64)
-CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -o api-proxy-windows-amd64.exe .
+CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -o llm-proxy-windows-amd64.exe .
 
 # Or use the helper script
 ./build.sh
@@ -36,7 +36,7 @@ cp cfg.yml.template cfg.yml
 ### Run
 
 ```bash
-./api-proxy-linux-amd64
+./llm-proxy-linux-amd64
 # Default port: 17001
 ```
 
@@ -48,10 +48,10 @@ go run . [port]
 
 ### Environment Variable
 
-Set `PROXY_CONFIG` to point to an alternative config file path:
+Set `LLM_PROXY_CONFIG` to point to an alternative config file path:
 
 ```bash
-PROXY_CONFIG=/path/to/cfg.yml ./api-proxy-linux-amd64
+LLM_PROXY_CONFIG=/path/to/cfg.yml ./llm-proxy-linux-amd64
 ```
 
 ## Usage
@@ -75,17 +75,17 @@ curl -X POST "http://127.0.0.1:17001/v1/chat/completions" \
   -d '{"model":"deepseek-chat","messages":[{"role":"user","content":"hello"}],"max_tokens":50}'
 ```
 
-## Shared cfg.yml with api_adapter_g
+## Shared cfg.yml with llm-gate
 
 Both programs can share a single `cfg.yml`. The `api` section is identical; the `sys` section uses different field names:
 
 ```yaml
 sys:
   name: LLM API Services
-  port: 16001                    # api_adapter_g
-  proxy_port: 17001              # api_proxy
-  log_file: logs/api_adapter.log  # api_adapter_g
-  proxy_log_file: logs/api_proxy.log  # api_proxy
+  port: 16001                    # llm-gate
+  proxy_port: 17001              # llm-proxy
+  log_file: logs/llm-gate.log  # llm-gate
+  proxy_log_file: logs/llm-proxy.log  # llm-proxy
 
 api:
   # Both programs use the same upstream
@@ -97,8 +97,8 @@ api:
 Start both together:
 
 ```bash
-./api_adapter_linux_amd64 &
-./api-proxy-linux-amd64 &
+./llm-gate-linux-amd64 &
+./llm-proxy-linux-amd64 &
 ```
 
 ## Endpoints
@@ -114,6 +114,6 @@ Start both together:
 ```
 main.go              — Entry point, reverse proxy, server setup, graceful shutdown
 config/config.go     — YAML configuration loading
-cfg.yml.template     — Configuration template (shared with api_adapter_g)
+cfg.yml.template     — Configuration template (shared with llm-gate)
 build.sh             — Cross-compile helper (Linux + Windows amd64)
 ```

@@ -20,10 +20,10 @@ type Config struct {
 const DefaultProxyPort = 17001
 
 // DefaultProxyLogFile is the fallback log file path when none is configured.
-const DefaultProxyLogFile = "logs/api_proxy.log"
+const DefaultProxyLogFile = "logs/llm-proxy.log"
 
 // SysConfig holds system-level configuration.
-// Uses proxy_port / proxy_log_file so it can coexist with api_adapter_g
+// Uses proxy_port / proxy_log_file so it can coexist with llm-gate
 // in a shared cfg.yml without field name collisions.
 type SysConfig struct {
 	Name      string `yaml:"name"`
@@ -49,10 +49,10 @@ func EnsureLogDir(logPath string) error {
 
 // Load reads and parses the YAML configuration file.
 // It looks for cfg.yml in the current directory or at the path
-// specified by the PROXY_CONFIG environment variable.
+// specified by the LLM_PROXY_CONFIG environment variable.
 func Load() (*Config, error) {
 	path := "cfg.yml"
-	if envPath := os.Getenv("PROXY_CONFIG"); envPath != "" {
+	if envPath := os.Getenv("LLM_PROXY_CONFIG"); envPath != "" {
 		path = envPath
 	}
 
@@ -65,7 +65,7 @@ func Load() (*Config, error) {
 					"    1. Copy the template:  cp cfg.yml.template cfg.yml\n"+
 					"    2. Edit cfg.yml with your upstream API credentials\n\n"+
 					"  Or set a custom config path:\n"+
-					"    PROXY_CONFIG=/path/to/cfg.yml ./api_proxy\n", path)
+					"    LLM_PROXY_CONFIG=/path/to/cfg.yml ./llm-proxy\n", path)
 		}
 		return nil, fmt.Errorf("read config file %s: %w", path, err)
 	}

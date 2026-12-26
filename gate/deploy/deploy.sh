@@ -1,12 +1,12 @@
 #!/bin/bash
 # =============================================================================
-# api-gate — Deploy (docker run only, no build)
+# llm-gate — Deploy (docker run only, no build)
 #
 # Usage:
 #   ./deploy/deploy.sh
 #
 # Prerequisites:
-#   Docker image api-gate:1.1 must already exist (built via ./deploy/build.sh)
+#   Docker image llm-gate:1.1 must already exist (built via ./deploy/build.sh)
 # =============================================================================
 set -euo pipefail
 
@@ -14,7 +14,7 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 cd "$PROJECT_DIR"
 
-APP="api-gate"
+APP="llm-gate"
 IMAGE="${APP}:1.1"
 CONTAINER="${APP}"
 
@@ -33,7 +33,7 @@ usage() {
 用法: ./deploy/deploy.sh [--subnet=<网段>] [--gateway=<网关>]
 
 说明:
-  部署 api-gate 容器到 llm_net 网桥。
+  部署 llm-gate 容器到 llm_net 网桥。
   网段默认由 Docker 自动分配（172.*）；如需固定网段，用 --subnet 指定。
 
 参数（均可选）:
@@ -136,7 +136,7 @@ docker run -dit --name "${CONTAINER}" \
   -v "${HOST_LOGS_DIR}:/opt/app/logs" \
   -p ${PORT}:${PORT} \
   -e TZ=Asia/Shanghai \
-  -e API_GATE_CONFIG=/opt/app/cfg.yml \
+  -e LLM_GATE_CONFIG=/opt/app/cfg.yml \
   "${IMAGE}"
 
 echo "容器 ${CONTAINER} 已启动"

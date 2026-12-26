@@ -1,6 +1,6 @@
 #!/bin/bash
 # =============================================================================
-# api-gate — API smoke test
+# llm-gate — API smoke test
 #
 # Usage:
 #   ./deploy/test.sh              # auto-detect port from cfg/cfg.yml
@@ -63,7 +63,7 @@ FAIL="${RED}FAIL${NC}"
 
 # =========================================================================
 echo "============================================"
-echo "  api-gate — API Smoke Test"
+echo "  llm-gate — API Smoke Test"
 echo "  Target: ${BASE_URL}"
 echo "  Model : ${MODEL_NAME}"
 echo "============================================"

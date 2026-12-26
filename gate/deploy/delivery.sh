@@ -1,11 +1,11 @@
 #!/bin/bash
 # =============================================================================
-# api-gate — Delivery: 导出 Docker 镜像 + 打包部署配置
+# llm-gate — Delivery: 导出 Docker 镜像 + 打包部署配置
 #
 # Usage:
 #   ./deploy/delivery.sh
 #
-# 前置条件：已执行 ./deploy/build.sh all 构建出 api-gate:1.1 镜像。
+# 前置条件：已执行 ./deploy/build.sh all 构建出 llm-gate:1.1 镜像。
 # =============================================================================
 set -euo pipefail
 
@@ -13,7 +13,7 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 cd "$PROJECT_DIR"
 
-APP="api-gate"
+APP="llm-gate"
 VERSION="1.1"
 IMAGE="${APP}:${VERSION}"
 TAR_BASENAME="${APP}.${VERSION}"

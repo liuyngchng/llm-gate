@@ -4,23 +4,23 @@ setlocal
 cd /d "%~dp0\.."
 
 echo === Cleaning up previous build artifacts ===
-if exist api-gate-linux-amd64 del /f api-gate-linux-amd64
-if exist api-gate-windows-amd64.exe del /f api-gate-windows-amd64.exe
+if exist llm-gate-linux-amd64 del /f llm-gate-linux-amd64
+if exist llm-gate-windows-amd64.exe del /f llm-gate-windows-amd64.exe
 echo Cleanup done
 
 echo === Building Linux amd64 ===
 set CGO_ENABLED=0
 set GOOS=linux
 set GOARCH=amd64
-go build -o api-gate-linux-amd64 .
-echo Linux amd64 build done: api-gate-linux-amd64
+go build -o llm-gate-linux-amd64 .
+echo Linux amd64 build done: llm-gate-linux-amd64
 
 echo === Building Windows amd64 ===
 set CGO_ENABLED=0
 set GOOS=windows
 set GOARCH=amd64
-go build  -o api-gate-win-amd64.exe .
-echo Windows amd64 build done: api-gate-win-amd64.exe
+go build  -o llm-gate-windows-amd64.exe .
+echo Windows amd64 build done: llm-gate-windows-amd64.exe
 
 echo === Build complete ===
 endlocal

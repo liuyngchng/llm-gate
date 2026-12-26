@@ -1,14 +1,14 @@
-# config.yaml — configuration file for api-gate
+# config.yaml — configuration file for llm-gate
 sys:
   name: LLM API Gate
 
   # Port the server listens on (default: 16001)
   port: 16001
 
-  # Log file path (default: logs/api-gate.log). In Docker this maps to the host's ./logs/ directory.
-  # Logs roll over daily: today's log stays in api-gate.log, previous days are
-  # gzip-compressed to api-gate.log.<YYYY-MM-DD>.gz. Works on Windows and Linux.
-  log_file: logs/api-gate.log
+  # Log file path (default: logs/llm-gate.log). In Docker this maps to the host's ./logs/ directory.
+  # Logs roll over daily: today's log stays in llm-gate.log, previous days are
+  # gzip-compressed to llm-gate.log.<YYYY-MM-DD>.gz. Works on Windows and Linux.
+  log_file: logs/llm-gate.log
 
 api:
   # OpenAI-compatible LLM API base URL

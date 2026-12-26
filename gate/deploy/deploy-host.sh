@@ -1,6 +1,6 @@
 #!/bin/bash
 # =============================================================================
-# api-gate — Deploy (docker run only, no build) — host 网络模式
+# llm-gate — Deploy (docker run only, no build) — host 网络模式
 #
 # 与 deploy.sh 的区别：
 #   deploy.sh      使用自定义网桥 llm_net（容器间通过容器名互访）
@@ -15,7 +15,7 @@
 #   ./deploy/deploy-host.sh
 #
 # Prerequisites:
-#   Docker image api-gate:1.1 must already exist (built via ./deploy/build.sh)
+#   Docker image llm-gate:1.1 must already exist (built via ./deploy/build.sh)
 # =============================================================================
 set -euo pipefail
 
@@ -23,7 +23,7 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 cd "$PROJECT_DIR"
 
-APP="api-gate"
+APP="llm-gate"
 IMAGE="${APP}:1.1"
 CONTAINER="${APP}"
 
@@ -68,7 +68,7 @@ docker run -dit --name "${CONTAINER}" \
   -v "${HOST_CFG_DIR}/cfg.yml:/opt/app/cfg.yml" \
   -v "${HOST_LOGS_DIR}:/opt/app/logs" \
   -e TZ=Asia/Shanghai \
-  -e API_GATE_CONFIG=/opt/app/cfg.yml \
+  -e LLM_GATE_CONFIG=/opt/app/cfg.yml \
   "${IMAGE}"
 
 echo "容器 ${CONTAINER} 已启动"

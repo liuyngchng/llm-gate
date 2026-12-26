@@ -1,4 +1,4 @@
-module api-gate
+module llm-gate
 
 go 1.24
 

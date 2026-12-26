@@ -1,16 +1,16 @@
 #!/bin/bash
 # =============================================================================
-# api-gate — Build
+# llm-gate — Build
 #
 # Usage:
 #   ./deploy/build.sh            # build both binaries + Docker image
 #   ./deploy/build.sh bin        # build binaries only (Linux + Windows, no Docker)
 #
 # Outputs:
-#   api-gate-linux-amd64        static ELF — run directly or via Docker
-#   api-gate-windows-amd64.exe  standalone .exe — copy to Windows and run
-#   api-gate:1.1                Docker image (ubuntu:24.04)
-#   api-gate.1.1.<timestamp>.tar.gz  exported Docker image archive
+#   llm-gate-linux-amd64        static ELF — run directly or via Docker
+#   llm-gate-windows-amd64.exe  standalone .exe — copy to Windows and run
+#   llm-gate:1.1                Docker image (ubuntu:24.04)
+#   llm-gate.1.1.<timestamp>.tar.gz  exported Docker image archive
 #
 # To deploy the Docker container, use:  ./deploy/deploy.sh
 # =============================================================================
@@ -20,15 +20,15 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 cd "$PROJECT_DIR"
 
-APP="api-gate"
+APP="llm-gate"
 VERSION="1.1"
 IMAGE="${APP}:${VERSION}"
-BIN_LINUX="api-gate-linux-amd64"
-BIN_WIN="api-gate-windows-amd64.exe"
+BIN_LINUX="llm-gate-linux-amd64"
+BIN_WIN="llm-gate-windows-amd64.exe"
 
 MODE="${1:-all}"
 
-# Docker image export file naming (api-gate.1.1.<timestamp>.tar / .tar.gz)
+# Docker image export file naming (llm-gate.1.1.<timestamp>.tar / .tar.gz)
 TAR_BASENAME="${APP}.${VERSION}"
 
 # ---- Helper ----

@@ -1,21 +1,21 @@
-# config.yaml — shared configuration file for api_adapter_g and api_proxy
+# config.yaml — shared configuration file for llm-gate and llm-proxy
 #
 # Both programs can share this file. The api section is identical;
 # the sys section uses different field names so there is no collision.
 sys:
   name: LLM API Services
 
-  # Port for api_adapter_g (Anthropic→OpenAI protocol adapter)
+  # Port for llm-gate (Anthropic→OpenAI protocol adapter)
   port: 16001
 
-  # Port for api_proxy (OpenAI transparent proxy)
+  # Port for llm-proxy (OpenAI transparent proxy)
   proxy_port: 17001
 
-  # Log file for api_adapter_g
-  log_file: logs/api_adapter.log
+  # Log file for llm-gate
+  log_file: logs/llm-gate.log
 
-  # Log file for api_proxy
-  proxy_log_file: logs/api_proxy.log
+  # Log file for llm-proxy
+  proxy_log_file: logs/llm-proxy.log
 
 api:
   # OpenAI-compatible LLM API base URL

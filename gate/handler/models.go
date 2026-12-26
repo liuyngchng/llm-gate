@@ -7,7 +7,7 @@ import (
 	"net/http"
 	"strings"
 
-	"api-gate/converter"
+	"llm-gate/converter"
 )
 
 // ModelsHandler handles Anthropic-format model listing endpoints.

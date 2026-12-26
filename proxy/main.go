@@ -1,4 +1,4 @@
-// api_proxy — A transparent OpenAI API proxy written in Go.
+// llm-proxy — A transparent OpenAI API proxy written in Go.
 //
 // It listens on a configurable address and forwards all incoming HTTP requests
 // to an upstream OpenAI-compatible LLM API, injecting the configured API key.
@@ -9,7 +9,7 @@
 //
 // Usage:
 //
-//	api_proxy [options]
+//	llm-proxy [options]
 //
 // See printUsage for the full set of options.
 package main
@@ -33,7 +33,7 @@ import (
 	"syscall"
 	"time"
 
-	"api_proxy/config"
+	"llm-proxy/config"
 )
 
 func main() {
@@ -77,7 +77,7 @@ func main() {
 		setDefaultLogger(os.Stderr)
 	}
 
-	slog.Info("Starting api_proxy...")
+	slog.Info("Starting llm-proxy...")
 
 	upstreamURI := cfg.API.LLMAPIURI
 	apiKey := cfg.API.LLMAPIKey
@@ -160,7 +160,7 @@ func main() {
 	mux.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusOK)
-		fmt.Fprintf(w, `{"service":"api_proxy","upstream":"%s","model":"%s","listen":"%s"}`, upstreamURI, modelName, listenAddr)
+		fmt.Fprintf(w, `{"service":"llm-proxy","upstream":"%s","model":"%s","listen":"%s"}`, upstreamURI, modelName, listenAddr)
 	})
 
 	// All other requests go through the proxy with request/response logging
@@ -489,11 +489,11 @@ func parseArgs(args []string) (port int, showHelp bool, err error) {
 
 // printUsage prints the help message.
 func printUsage() {
-	fmt.Print(`api_proxy — OpenAI API transparent proxy
+	fmt.Print(`llm-proxy — OpenAI API transparent proxy
 
 Usage:
-  api_proxy [options]
-  api_proxy [port]              (backward-compatible shorthand)
+  llm-proxy [options]
+  llm-proxy [port]              (backward-compatible shorthand)
 
 Options:
   -p, --port <port>  Listen on the given port (default: ` + strconv.Itoa(config.DefaultProxyPort) + `).
@@ -503,30 +503,30 @@ Options:
   -h, --help         Show this help message and exit.
 
 Environment:
-  PROXY_CONFIG       Path to the YAML configuration file (default: cfg.yml).
+  LLM_PROXY_CONFIG       Path to the YAML configuration file (default: cfg.yml).
 
 Examples:
   # Run on the default port (17001)
-  api_proxy
+  llm-proxy
 
   # Run on a custom port
-  api_proxy --port 8080
-  api_proxy -p 8080
-  api_proxy 8080
+  llm-proxy --port 8080
+  llm-proxy -p 8080
+  llm-proxy 8080
 
   # Use a custom config file
-  PROXY_CONFIG=/path/to/cfg.yml ./api_proxy
+  LLM_PROXY_CONFIG=/path/to/cfg.yml ./llm-proxy
 
-Shared cfg.yml with api_adapter_g:
+Shared cfg.yml with llm-gate:
   Both programs can share a cfg.yml. The api section is identical;
   sys section uses different field names (port vs proxy_port, log_file vs proxy_log_file).
 
   sys:
     name: LLM API Services
-    port: 16001                    # api_adapter_g
-    proxy_port: 17001              # api_proxy
-    log_file: logs/api_adapter.log  # api_adapter_g
-    proxy_log_file: logs/api_proxy.log  # api_proxy
+    port: 16001                    # llm-gate
+    proxy_port: 17001              # llm-proxy
+    log_file: logs/llm-gate.log  # llm-gate
+    proxy_log_file: logs/llm-proxy.log  # llm-proxy
 
   api:
     llm_api_uri: https://api.deepseek.com/v1

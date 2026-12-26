@@ -1,4 +1,4 @@
-// Package handler provides HTTP handlers and middleware for api-gate.
+// Package handler provides HTTP handlers and middleware for llm-gate.
 package handler
 
 import (
