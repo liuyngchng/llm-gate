@@ -8,8 +8,8 @@
 
 | 服务 | 默认端口 | 描述 |
 |---|---|---|
-| **gate** (`llm-gate`) | 16001 | Anthropic ↔ OpenAI 协议适配器 — 接收 Anthropic Messages API 请求，转换为 OpenAI Chat Completions 请求，转发到上游，再将响应转换回来。 |
-| **proxy** (`llm-proxy`) | 17001 | 透明 OpenAI API 代理 — 原样转发所有请求到上游，自动注入 API Key。 |
+| **gate** (`llm-gate`) | 16001 | Anthropic ↔ OpenAI 协议适配器 |
+| **proxy** (`llm-proxy`) | 17001 | 透明 OpenAI API 代理 — 原样转发所有请求到上游，自动注入 API Key |
 
 ```
                         ┌──────────────┐
